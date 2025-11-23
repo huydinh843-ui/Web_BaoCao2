@@ -1,0 +1,44 @@
+﻿@model IEnumerable<_24DH110167_MyStore.Models.Order>
+
+@{
+    ViewBag.Title = "Quản lý Đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-primary text-white p-2">DANH SÁCH ĐƠN HÀNG</h2>
+
+<table class="table table-bordered table-hover">
+    <tr class="bg-light">
+        <th>Mã ĐH</th>
+        <th>Tên Khách hàng</th>
+        <th>Ngày đặt</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>#@item.OrderID</td>
+            <td>@(item.Customer != null ? item.Customer.CustomerName : "Khách vãng lai")</td>
+            <td>@String.Format("{0:dd/MM/yyyy}", item.OrderDate)</td>
+            <td style="color:red; font-weight:bold;">
+                @String.Format("{0:N0} đ", item.TotalAmount)
+            </td>
+            <td>
+                @if (item.PaymentStatus == "Đã thanh toán")
+                {
+                    <span class="badge bg-success">Đã thanh toán</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">@item.PaymentStatus</span>
+                }
+            </td>
+            <td>
+                @Html.ActionLink("Xem chi tiết", "Details", new { id = item.OrderID }, new { @class = "btn btn-info btn-sm" })
+            </td>
+        </tr>
+    }
+</table>

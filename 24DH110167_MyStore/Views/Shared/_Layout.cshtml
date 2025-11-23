@@ -1,0 +1,415 @@
+﻿@{
+    //Lấy thôn tin giỏ hàng
+    var cart = Session["Cart"] as _24DH110167_MyStore.Models.ViewModel.Cart;
+
+    //tạo đối tượng ViewBag.pmmoder dạng PersonalMenuVm, Và lưu trong ViewBag,
+    //khởi tạo giá trị dựa trên các thông tin tài khoản đăng nhập
+    ViewBag.pmmodel = new _24DH110167_MyStore.Models.ViewModel.PersonalMenuVM
+    {
+        IsLoggedIn = User.Identity.IsAuthenticated,
+        Username = User.Identity.IsAuthenticated ? User.Identity.Name : string.Empty
+
+    };
+
+    //nếu giỏ hàng không rỗng , thì gán số lượng sản phẩm trong giỏ hàng vào CartCount
+    if (cart != null && cart.Items.Any())
+    {
+        ViewBag.pmmodel.CartCount = cart.Items.Count();
+    }
+    
+
+
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @*<link rel="stylesheet" href="https://fontawesome.com/icons/cart-shopping">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+
+        /*  MAIN HEADER */
+        .main-header {
+            width: 100%;
+            background: #ffffff;
+            padding: 12px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content:space-around ;
+            align-items: center;
+        }
+
+
+        /* LOGO */
+        .header-logo img {
+            height: 48px;
+        }
+
+        /*search*/
+        .searchProd {
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 260px;
+            padding: 10px 14px;
+            font-size: 14px;
+            border: 1.5px solid #ccc;
+            border-radius:8px 0px 0px 8px;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+            .search-input:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 5px rgba(0, 123, 255, .4);
+            }
+
+        .search-button {
+            padding: 10px 18px;
+            font-size: 14px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 0px 8px 8px 0px;
+            transition: 0.2s ease;
+        }
+
+            .search-button:hover {
+                background: #0056b3;
+            }
+
+
+        /* ==========================
+           HEADER ACTIONS
+        ========================== */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-cart {
+            position: relative;
+            font-size: 22px;
+            color: #333;
+        }
+
+            .menu-cart i:hover {
+                color: #0085ff;
+            }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: white;
+            color: red;
+            font-size: 11px;
+            padding: 12px 6px;
+            border-radius: 50%;
+        }
+
+
+        /* Container chung cho account */
+        .account-menu {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+            .account-menu img {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                vertical-align: middle;
+            }
+
+        /* Tên người dùng */
+        .account-menu {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+            .account-menu img {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+            }
+
+        .account-name {
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .account-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 140px;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .account-menu:hover .account-dropdown {
+            display: block;
+        }
+
+        .account-dropdown a {
+            display: block;
+            padding: 6px 5px;
+            color: #333;
+            text-decoration: none;
+        }
+
+            .account-dropdown a:hover {
+                background: #f1f1f1;
+            }
+
+        
+        /*  FOOTER */
+        .main-footer {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-logo img {
+            width: 120px;
+            margin-bottom: 8px;
+        }
+
+        .info-col p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+
+        .menu-col h4,
+        .contact-col h4,
+        .social-col h4 {
+            margin-bottom: 12px;
+            font-size: 17px;
+            color: #ffffff;
+        }
+
+        .menu-group {
+            margin-bottom: 12px;
+        }
+
+            .menu-group p {
+                font-size: 14px;
+                opacity: 0.8;
+            }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+            .contact-item a {
+                color: #93c5fd;
+            }
+
+                .contact-item a:hover {
+                    color: #ffffff;
+                }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+            .social-icons .icon {
+                background: #1f2937;
+                padding: 8px 12px;
+                border-radius: 6px;
+                color: white;
+                font-size: 18px;
+                display: inline-block;
+            }
+
+                .social-icons .icon:hover {
+                    background: #374151;
+                }
+    </style>
+</head>
+<body class="body">
+
+    @*@{ var model = Session["User"] as _24DH110167_MyStore.Models.User}*@
+
+    @*Header Bootstrap mới*@
+    <header class="main-header">
+        <div class="header-content">
+
+            <div class="header-logo">
+                <a class="navbar-brand" href="~/Home/Index">
+                    <img src="https://shop.vinfastauto.com/on/demandware.static/Sites-app_vinfast_vn-Site/-/default/dw6e7d3d6d/images/vfast/logo.svg" alt="Logo Vinfast">
+                </a>
+            </div>
+            <div class="collapse  d-sm-inline-flex ">
+                <section class="container-fluid searchProd">
+
+                    @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+                    {
+                        @*<div class="form-group search-container">
+                                @Html.TextBoxFor(m => m.SearchTerm, new { @class = "search-input", placeholder = "Nhập tên sản phẩm......" })
+                                <button type="submit" class="search-button">Tìm kiếm</button>
+                            </div>*@
+                    }
+                </section>
+            </div>
+            <div class="header-actions">
+                <div>@Html.ActionLink("ĐƠN HÀNG", "OrderHistory", "OrderDetails", new { area = "" }, new { @class = "nav-link" })</div>
+                <nav class="menu-cart">
+                    
+                    <a href="@Url.Action("Index2", "Cart")">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                    <span class="cart-count"></span>
+                </nav>
+                <div class="account-menu">
+
+                    @if (Request.IsAuthenticated)
+                    {
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="User" />
+                        <span class="account-name">@User.Identity.Name</span>
+
+                        <div class="account-dropdown">
+                            <a href="@Url.Action("Profile", "Account")">Hồ sơ</a>
+                            <a href="@Url.Action("Logout", "Account")">Đăng xuất</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="User" />
+
+                        <div class="account-dropdown">
+                            <a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                            <a href="@Url.Action("Register", "Account")">Đăng ký</a>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <div>
+        @RenderBody()
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+
+            <div class="footer-col info-col">
+                <div class="footer-logo">
+                    <span class="logo-text"><img src="https://shop.vinfastauto.com/on/demandware.static/Sites-app_vinfast_vn-Site/-/default/dw6e7d3d6d/images/vfast/logo.svg" alt="Logo Vinfast"></span>
+                </div>
+                <p>Công ty TNHH Kinh doanh Thương mại và Dịch vụ </p>
+                <p class="copyright">Vinfast. All rights reserved. © Copyright 2025</p>
+            </div>
+            <div class="footer-col menu-col">
+                <div class="menu-group">
+                    <p><strong>MST/MSDN:</strong> 0108926276 do Sở KH&ĐT TP. Hà Nội cấp lần đầu ngày 01/10/2019 và các lần thay đổi tiếp theo.</p>
+                </div>
+                <div class="menu-group">
+                    <h4>VỀ Vinfast</h4>
+                    <p><strong>Địa chỉ trụ sở chính:</strong> Số 7, Đường Bằng Lăng 1, Khu đô thị Vinhomes Riverside, Phường Phúc Lợi, Thành phố Hà Nội, Việt Nam.</p>
+                </div>
+                <div class="menu-group dropdown">
+                    <h4>TIN TỨC <span class="arrow"></span></h4>
+                </div>
+                <div class="menu-group">
+                    <h4>SHOWROOM & ĐẠI LÝ</h4>
+                </div>
+                <div class="menu-group dropdown">
+                    <h4>ĐIỀU KHOẢN CHÍNH SÁCH <span class="arrow"></span></h4>
+                </div>
+            </div>
+            <div class="footer-col contact-col">
+                <h4>DỊCH VỤ KHÁCH HÀNG</h4>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <a href="tel:1900232389">1900 23 23 89</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <a href="mailto:support.vn@fastor.com">support.vn@vinfast.com</a>
+                </div>
+
+                <h4>SPEAK-UP HOTLINE</h4>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <a href="tel:+842444582193">+84 24 4458 2193</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <a href="mailto:v.speakup@fastor.vn">v.speakup@vinfast.vn</a>
+                </div>
+            </div>
+            <div class="footer-col social-col">
+                <h4>Kết nối với Vinfast</h4>
+                <div class="social-icons">
+                    <a href="#"><span class="icon">f</span></a> <a href="#"><span class="icon">y</span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

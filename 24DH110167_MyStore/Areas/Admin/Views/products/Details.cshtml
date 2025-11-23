@@ -1,0 +1,21 @@
+﻿@model _24DH110167_MyStore.Models.Product
+@{
+    ViewBag.Title = "Chi tiết Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0 text-uppercase">CHI TIẾT XE: @Model.ProductName</h4>
+    </div>
+    <div class="card-body">
+
+        @* Gọi Partial View để hiển thị thông tin sản phẩm *@
+        @Html.Partial("_PVProductInfo", Model)
+
+    </div>
+    <div class="card-footer d-flex justify-content-end">
+        @Html.ActionLink("Sửa thông tin", "Edit", new { id = Model.ProductID }, new { @class = "btn btn-warning me-2" })
+        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

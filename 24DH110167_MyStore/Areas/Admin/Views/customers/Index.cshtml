@@ -1,0 +1,36 @@
+﻿@model IEnumerable<_24DH110167_MyStore.Models.Customer>
+
+@{
+    ViewBag.Title = "Danh sách Khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-primary text-white p-2">DANH SÁCH KHÁCH HÀNG</h2>
+
+@* Đã xóa nút Thêm mới theo yêu cầu *@
+
+<table class="table table-bordered table-hover">
+    <tr class="bg-light">
+        <th>Họ tên</th>
+        <th>Điện thoại</th>
+        <th>Email</th>
+        <th>Địa chỉ</th>
+        <th>Tài khoản</th>
+        <th style="width: 150px;">CHỨC NĂNG</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.CustomerName)</td>
+            <td>@Html.DisplayFor(modelItem => item.CustomerPhone)</td>
+            <td>@Html.DisplayFor(modelItem => item.CustomerEmail)</td>
+            <td>@Html.DisplayFor(modelItem => item.CustomerAddress)</td>
+            <td>@Html.DisplayFor(modelItem => item.Username)</td>
+            <td>
+                @* Chỉ giữ lại nút Chi tiết *@
+                @Html.ActionLink("Xem chi tiết", "Details", new { id = item.CustomerID }, new { @class = "btn btn-info btn-sm" })
+            </td>
+        </tr>
+    }
+</table>

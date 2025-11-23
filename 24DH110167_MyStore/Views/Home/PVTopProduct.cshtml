@@ -1,0 +1,97 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.ProductDetailsVM
+@using PagedList.Mvc
+
+<style>
+   
+    .listProduct {
+    margin-top: 30px;
+}
+
+.listProduct h4 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ===== LIST CONTAINER GRID ===== */
+.list-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 sản phẩm trên 1 dòng */
+    gap: 25px;
+    padding: 0;
+    list-style: none;
+}
+
+/* ===== PRODUCT ITEM ===== */
+.lproduct-item {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.lproduct-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ===== PRODUCT IMAGE ===== */
+.lproduct-item img {
+    width: 100%;
+    height: 240px;       /* giống mẫu */
+    object-fit: contain; /* hình không bị méo */
+    margin-bottom: 10px;
+}
+
+/* ===== PRODUCT NAME ===== */
+.lproduct-item h5 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    min-height: 45px; /* đồng đều dòng chữ */
+    margin-bottom: 8px;
+}
+
+/* ===== PRICE ===== */
+.prodSale {
+    color: #ff6600;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0;
+}
+</style>
+    
+    @*Hiển thị danh sách sản phẩm*@
+    @if (Model.TopProducts != null && Model.TopProducts.Any())
+    {
+        <section class=" listProduct">
+            <h4 style="font-weight:bold;">Sản phẩm bán chạy </h4>
+            <ul class="list-container">
+                @foreach (var product in Model.TopProducts)
+                {
+                    <li class="lproduct-item">
+                        <div>
+                            <a href="@Url.Action("ProductDetails", "Home", new {id = product.ProductID})">
+                                <img src="@Html.DisplayFor(modelItem => product.ProductImage)" />
+                            </a>
+                        </div>
+                        <div>
+                            <h5>@Html.DisplayFor(modelItem => product.ProductName) </h5>
+                            <p class="prodSale">@Html.DisplayFor(modelItem => product.ProductPrice)</p>
+                        </div>
+                    </li>
+                }
+            </ul>
+
+        </section>
+
+        //Hiển thị phân trang
+        <div class="pagination-container">
+            @Html.PagedListPager(Model.TopProducts, page => Url.Action("ProductDetails", new { id = Model.product.ProductID, quantity = Model.quantity, page }))
+
+        </div>
+    }
+

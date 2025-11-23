@@ -1,0 +1,39 @@
+﻿@model _24DH110167_MyStore.Models.Customer
+
+@{
+    ViewBag.Title = "Thông tin khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="m-0">Hồ sơ khách hàng: @Model.CustomerName</h4>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <p><strong>Mã KH:</strong> @Model.CustomerID</p>
+                    <p><strong>Họ tên:</strong> @Model.CustomerName</p>
+                    <p><strong>Tài khoản:</strong> @Model.Username</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Số điện thoại:</strong> @Model.CustomerPhone</p>
+                    <p><strong>Email:</strong> @Model.CustomerEmail</p>
+                    <p><strong>Địa chỉ:</strong> @Model.CustomerAddress</p>
+                </div>
+            </div>
+
+            <hr />
+
+            <h4 class="text-primary mb-3">Lịch sử mua hàng (@Model.Orders.Count đơn)</h4>
+
+            @Html.Partial("_PVOrderList", Model.Orders)
+
+        </div>
+        <div class="card-footer">
+            @Html.ActionLink("Sửa thông tin", "Edit", new { id = Model.CustomerID }, new { @class = "btn btn-warning" })
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>

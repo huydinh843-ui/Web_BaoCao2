@@ -1,0 +1,109 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.HomeProductVM
+@using PagedList.Mvc;
+
+<style>
+    /* Tổng khu vực sản phẩm nổi bật */
+    .featureProd {
+        width: 100%;
+        padding: 20px 0;
+        background: #f7f7f7;
+    }
+
+
+
+    /* Container chứa các sản phẩm */
+    .featurn-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between; /* dàn đều 4 sản phẩm */
+        gap: 15px; /* khoảng cách đều giữa các sản phẩm */
+        padding: 0 20px;
+        padding-left: 70px;
+        padding-right: 0;
+    }
+
+    /* Mỗi item sản phẩm */
+    .fproduct-item {
+        background: white;
+        width: calc(25% - 20px); /* 4 sản phẩm 1 hàng */
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0px 3px 12px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+        /* Hover đẹp */
+        .fproduct-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 6px 18px rgba(0,0,0,0.18);
+        }
+
+        /* Ảnh sản phẩm căn giữa */
+        .fproduct-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+    .fproduct-content {
+        padding: 10px 0;
+        text-align: center;
+    }
+    /* Tên sản phẩm */
+    .prodName {
+        font-size: 30px;
+        font-weight: 600;
+        margin: 10px 0 5px;
+        height: 40px;
+        overflow: hidden;
+    }
+
+    /* Giá */
+    .prodPrice {
+        color: #e60023;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    /* Đã bán */
+    .prodSale {
+        color: #777;
+        font-size: 14px;
+    }
+    .pagination-container {
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+    }
+</style>
+@*Hiển thị danh sách sản phẩm*@
+
+@if (Model.FeaturedProducts != null && Model.FeaturedProducts.Any())
+{
+    <section class="featureProd">
+        <div class="featurn-container">
+            @foreach (var product in Model.FeaturedProducts)
+            {
+                <div class="fproduct-item">
+                    <div>
+                        <a href="@Url.Action("ProductDetails", "Home", new { id = product.ProductID})" />
+                        <img src="@Html.DisplayFor(modelItem => product.ProductImage)" />
+                    </div>
+                    <div class="fproduct-content">
+                        <p class="prodName">@Html.DisplayFor(modelItem => product.ProductName) </p>
+                        <p class="prodPrice">@Html.DisplayFor(modelItem => product.ProductPrice) đ </p>
+
+                        <p class="prodSale"> Đã bán:&nbsp; @Html.DisplayFor(modelItem => product.OrderDetails.Count) </p>
+                        @*<p class="prodCate">@Html.DisplayFor(modelItem => product.Category.CategoryName) </p>*@
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+}
+@*Hiển thị phân trang*@
+<div class="pagination-container">
+    @Html.PagedListPager(Model.FeaturedProducts, page => Url.Action("Index", new { page, searchTerm = Model.SearchTerm }))
+</div>
+<hr />

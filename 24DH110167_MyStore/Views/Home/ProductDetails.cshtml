@@ -1,0 +1,134 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.ProductDetailsVM
+@{
+    ViewBag.Title = "ProductDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    /* Khung chính */
+    .pro {
+        padding: 30px 300px;
+    }
+
+/* Bố cục ngang */
+    .div-horizontal {
+        display: flex;
+        gap: 100px;
+        flex-wrap: wrap;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+/* Cột trái (ảnh) */
+.pro-section img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+/* Cột phải (thông tin) */
+.pro-info {
+    flex: 1;
+    min-width: 280px;
+}
+
+.pro-info h4 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.pro-price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e60023;
+}
+
+.pro-sale {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Số lượng */
+.pro-qty {
+    margin-top: 15px;
+}
+
+.pro-qty input {
+    width: 100px;
+    text-align: center;
+    padding: 6px;
+}
+
+/* Nút thêm vào giỏ */
+.add-cart-btn {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+/* Mô tả */
+.pro-description {
+    margin-top: 30px;
+}
+
+.pro-description h5 {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+</style>
+<div class=" pro">
+    <div class="div-horizontal">
+
+        <!-- Cột trái - Ảnh -->
+        <div class="pro-section">
+            <img src="@Model.product.ProductImage" />
+        </div>
+
+        <!-- Cột phải - Thông tin -->
+        <div class="pro-info">
+            <h4><strong>@Model.product.ProductName</strong></h4>
+            <p class="pro-price">@Model.product.ProductPrice.ToString("C") </p>
+            <p class="pro-sale">Đã bán: @Model.product.OrderDetails.Count</p>
+
+            @using (Html.BeginForm("ProductDetails", "Home", FormMethod.Get))
+            {
+                <div class="pro-qty">
+                    <h4><strong>Số lượng</strong></h4>
+                    @Html.TextBoxFor(model => model.quantity,
+                        new { @class = "form-control", @type = "number", @min = 1 })
+                </div>
+                <p></p>
+                <p>
+                    @Html.ActionLink("Mua hàng", "AddToCart", "Cart",
+                     new { productId = Model.product.ProductID, quantity = Model.quantity },
+                     new { @class = "btn btn-info btn-danger" })
+                    @Html.ActionLink("Thêm vào giỏ", "AddToCart", "Cart",
+                    new { productId = Model.product.ProductID, quantity = Model.quantity },
+                     new { @class = "btn btn-info" })
+                   
+
+                </p>
+            }
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- Mô tả sản phẩm -->
+    <div class="pro-description">
+        <h5><strong>Mô tả</strong></h5>
+        <p>@Model.product.ProductDecription</p>
+    </div>
+
+    <hr />
+
+    <!-- Sản phẩm top -->
+    <div>
+        @Html.Partial("PVTopProduct", Model)
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@model _24DH110167_MyStore.Models.User
+
+@{
+    ViewBag.Title = "Thêm người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0 text-uppercase">Thêm Tài khoản mới</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Tên đăng nhập <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: admin, user1..." } })
+                            @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Mật khẩu <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control", type = "password" } })
+                            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="form-label fw-bold">Vai trò (Role)</label>
+                        <select class="form-select" id="UserRole" name="UserRole">
+                            <option value="A">Quản trị viên (Admin)</option>
+                            <option value="C">Khách hàng (Customer)</option>
+                        </select>
+                        @Html.ValidationMessageFor(model => model.UserRole, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4 border-top pt-3">
+                        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary me-2" })
+                        <button type="submit" class="btn btn-info text-white px-4">
+                            Tạo tài khoản
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,40 @@
+﻿@model _24DH110167_MyStore.Models.User
+
+
+@{
+    ViewBag.Title = "Chi tiết Người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0 text-uppercase">Chi tiết Tài khoản: @Model.Username</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">Tên đăng nhập:</dt>
+                <dd class="col-sm-9">@Model.Username</dd>
+
+                <dt class="col-sm-3 fw-bold">Mật khẩu:</dt>
+                <dd class="col-sm-9 text-muted">@Model.Password</dd>
+
+                <dt class="col-sm-3 fw-bold">Vai trò:</dt>
+                <dd class="col-sm-9">
+                    @if (Model.UserRole == "A")
+                    {
+                        <span class="badge bg-success">Quản trị viên (Admin)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-primary">Khách hàng (Customer)</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer d-flex justify-content-end">
+            @Html.ActionLink("Sửa thông tin", "Edit", new { id = Model.Username }, new { @class = "btn btn-warning me-2" })
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>

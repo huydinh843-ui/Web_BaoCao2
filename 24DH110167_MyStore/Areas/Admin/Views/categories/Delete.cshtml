@@ -1,0 +1,33 @@
+﻿@model _24DH110167_MyStore.Models.Category
+
+@{
+    ViewBag.Title = "Xóa Danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0 text-uppercase">XÓA DANH MỤC</h4>
+        </div>
+        <div class="card-body">
+            <h3 class="text-danger mb-4">Bạn thực sự muốn xóa danh mục "@Model.CategoryName" này?</h3>
+
+            <dl class="row mb-4 border rounded p-3 bg-light">
+                <dt class="col-sm-3 fw-bold">Tên danh mục:</dt>
+                <dd class="col-sm-9 fw-bold">@Model.CategoryName</dd>
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="d-flex justify-content-end">
+                    <input type="submit" value="Xác nhận XÓA" class="btn btn-danger me-2" />
+                    @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-secondary" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+

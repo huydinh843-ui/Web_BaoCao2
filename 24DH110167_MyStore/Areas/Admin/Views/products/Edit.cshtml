@@ -1,0 +1,81 @@
+﻿@model _24DH110167_MyStore.Models.Product
+
+@{
+    ViewBag.Title = "Chỉnh sửa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0 text-uppercase">Cập nhật xe: @Model.ProductName</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    @* QUAN TRỌNG: Giữ lại ProductID và ProductImage cũ để Controller xử lý *@
+                    @Html.HiddenFor(model => model.ProductID)
+                    @Html.HiddenFor(model => model.ProductImage)
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Tên xe</label>
+                                @Html.EditorFor(model => model.ProductName, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Giá bán (VNĐ)</label>
+                                @Html.EditorFor(model => model.ProductPrice, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Loại xe (Danh mục)</label>
+                                @Html.DropDownList("CategoryID", null, new { @class = "form-select" })
+                            </div>
+
+
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-primary">Cập nhật Hình ảnh</label>
+                                @* Nút input file mới *@
+                                <input type="file" name="ImageFile" class="form-control mb-2" />
+
+                                @* Hiển thị ảnh cũ *@
+                                @if (!string.IsNullOrEmpty(Model.ProductImage))
+                                {
+                                    <p class="small text-muted mb-1">Ảnh hiện tại:</p>
+                                    <img src="@Url.Content(Model.ProductImage)"
+                                         style="width: 150px; height: auto; object-fit: cover; border-radius: 5px;" />
+                                }
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Mô tả chi tiết</label>
+                                @Html.TextAreaFor(model => model.ProductDecription, new { @class = "form-control", @rows = "5" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3 border-top pt-3">
+                        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary me-2" })
+                        <button type="submit" class="btn btn-warning px-4">
+                            Lưu thay đổi
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

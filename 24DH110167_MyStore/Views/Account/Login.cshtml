@@ -1,0 +1,54 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.LoginVM
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .login {
+        width: 450px;
+        margin: 20px auto;
+    }
+    .accountbtn {
+        width: 275px;
+        height: 40px;
+        border: 1px solid #808080;
+        margin: 5px;
+        align-items: center;
+    }
+</style>
+
+<!DOCTYPE html>
+<div class="login">
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="mb-3">
+            <h2 class="col-md-6" style="text-align:left;">Đăng nhập</h2>
+        </div>
+        @*Tên đăng nhập*@
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Username, new { @class = "form-label col-md-8" })
+            <div class="col-md-8">
+                @Html.TextBoxFor(m => m.Username, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Username)
+            </div>
+        </div>
+        @*Mật khẩu*@
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Password, new { @class = "form-label col-md-8" })
+            <div class="col-md-8">
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Password)
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class=" col-md-8">
+                <input type="submit" value="Đăng nhập" class="btn btn-info accountbtn" /> <br />
+                <p>Bạn chưa Có Tài Khoản? <a href="@Url.Action("Register","Account",null)">Đăng ký ngay</a></p>
+            </div>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,101 @@
+﻿@model IEnumerable<_24DH110167_MyStore.Models.OrderDetail>
+
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .table {
+        width: 50%; /* thu nhỏ bảng cho gọn */
+        margin: 20px auto; /* căn giữa bảng */
+        border-collapse: collapse;
+        background: #fff;
+    }
+
+        .table th {
+            background: #f2f2f2;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .table td {
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+        /* Ảnh sản phẩm nhỏ và gọn */
+        .table img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover; /* cắt ảnh gọn, không méo hình */
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* Gọn nút xem chi tiết */
+        .table a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+            .table a:hover {
+                text-decoration: underline;
+            }
+    .p {
+        text-align: center;
+    }
+    
+</style>
+
+
+<h2>Lịch sử mua hàng</h2>
+<table class="table">
+    <tr>
+        <th colspan="2" class="col-md-5">
+            Sản phẩm
+        </th>
+        <th class="col-md-2">
+            Số lượng
+        </th>
+        <th class="col-md-2">
+            Giá tiền
+        </th>
+
+
+        <th class="col-md-3"></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.ProductName)
+            </td>
+            <td>
+                <img src="@Html.DisplayFor(modelItem => item.Product.ProductImage)" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UnitPrice)
+            </td>
+
+
+            <td>
+
+                @Html.ActionLink("Xem chi tiết đơn hàng", "Details", new { id = item.ID, @class = "btn btn-primary " }, null)
+            </td>
+        </tr>
+    }
+
+</table>

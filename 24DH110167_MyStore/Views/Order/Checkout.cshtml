@@ -1,0 +1,202 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.CheckoutVM
+@{
+    ViewBag.Title = "Checkout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    /* ===== KHUNG TỔNG ===== */
+    h2, h3 {
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .form-horizontal {
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    /* ===== BẢNG SẢN PHẨM ===== */
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .table thead th {
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        .table tbody img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+    /* ===== FORM INPUT ===== */
+    .mb-3, .mb-12 {
+        margin-bottom: 20px;
+    }
+
+    .col-form-label {
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .form-control {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: #198754; /* xanh lá bootstrap */
+            box-shadow: 0 0 6px rgba(25, 135, 84, 0.4);
+        }
+
+    /* ===== RADIO BUTTON ===== */
+    input[type="radio"] {
+        margin-right: 6px;
+    }
+
+    .mb-3 div.col-md-10 {
+        margin-top: 5px;
+    }
+
+    /* ===== NÚT SUBMIT ===== */
+    .btn-secondary {
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        background-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+    /* ===== CHỈNH SỬA ĐỊA CHỈ ===== */
+    #newAddressGroup {
+        margin-left: 0;
+    }
+
+    .btn-link {
+        padding-left: 0;
+        font-size: 14px;
+    }
+
+</style>
+<script>
+    function enableAddressEdit() 
+    {
+        document.getElementById("shippingAddress").removeAttribute("readonly");
+        document.getElementById("newAddressGroup").style.display = "block";
+    }
+    function updateShippingAddress() 
+    {
+        var newAddress = document.getElementById("newShippingAddress").value;
+        if (newAddress) {  document.getElementById("shippingAddress").value = newAddress; }
+    }
+</script>
+
+@using (Html.BeginForm("Checkout", "Order", FormMethod.Post, new { @class = "form-horizontal", role = "form"}))
+{
+    @Html.AntiForgeryToken()
+    <h3>Thông tin đơn hàng</h3>
+    <div class="mb-12">
+        <table class="table bg-info container-fluid">
+            <thead>
+                <tr>
+                    <th class="bg-success col-md-6" colspan="2">Sản phẩm</th>
+                    <th class="bg-success col-md-2">Số lượng</th>
+                    <th class="bg-success col-md-2">Đơn giá</th>
+                    <th class="bg-success col-md-2">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.CartItems)
+                {
+                    <tr>
+                        <td><img src="@item.ProductImage" /></td>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.UnitPrice</td>
+                        <td>@item.TotalPrice</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Thông tin giao hàng</h3>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ShippingAddress, new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.ShippingAddress, new
+            {
+                @class = "form-control",
+                @readonly = "readonly",
+                @id = "shippingAddress"
+            })
+            @Html.ValidationMessageFor(m => m.ShippingAddress)
+            <button type="button" class="w3-button w3-blue" onclick="enableAddressEdit()">Chỉnh sửa</button>
+        </div>
+    </div>
+
+    <div class="mb-3" id="newAddressGroup" style="display:none;">
+        @Html.Label("Địa chỉ giao hàng mới", new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            <input type="text" id="newShippingAddress" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @Html.Label("Phương thức giao hàng", new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.RadioButtonFor(m => m.ShippingMethod, "Giao hàng nhanh") Giao hàng nhanh <br />
+            @Html.RadioButtonFor(m => m.ShippingMethod, "Giao hàng tiết kiệm") Giao hàng tiết kiệm
+            @Html.ValidationMessageFor(m => m.ShippingMethod)
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @Html.Label("Phương thức thanh toán", new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.RadioButtonFor(m => m.PaymentMethod, "Thanh toán khi nhận hàng") Tiền mặt <br />
+            @*@Html.RadioButtonFor(m => m.PaymentMethod, "Paypal") Paypal <br />*@
+            @Html.RadioButtonFor(m => m.PaymentMethod, "Mua trước trả sau") Mua trước trả sau
+            @Html.ValidationMessageFor(m => m.PaymentMethod)
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.TotalAmount, new { @class = "col-form-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.TotalAmount, new { @class = "form-control", @readonly = "readonly" })
+            @Html.ValidationMessageFor(m => m.TotalAmount)
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="offset-md-2 col-md-10">
+            <input type="submit" value="Đặt hàng" class="btn btn-secondary" onclick="updateShippingAddress()" />
+            <a href="@Url.Action("Index","Home")" class="btn btn-secondary">Thêm sản phẩm</a>
+        </div>
+        
+    </div>
+}
+
+

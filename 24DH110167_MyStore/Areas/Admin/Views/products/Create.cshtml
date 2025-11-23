@@ -1,0 +1,76 @@
+﻿@model _24DH110167_MyStore.Models.Product
+
+@{
+    ViewBag.Title = "Thêm sản phẩm mới";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0 text-uppercase">Thêm Xe Mới</h4>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Create", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên xe</label>
+                            @Html.EditorFor(model => model.ProductName, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: VinFast VF 3" } })
+                            @Html.ValidationMessageFor(model => model.ProductName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Loại xe (Danh mục)</label>
+                                @Html.DropDownList("CategoryID", null, htmlAttributes: new { @class = "form-select" })
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Giá bán (VNĐ)</label>
+                            @Html.EditorFor(model => model.ProductPrice, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                            @Html.ValidationMessageFor(model => model.ProductPrice, "", new { @class = "text-danger" })
+                        </div>
+
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-primary">Hình ảnh xe (Upload)</label>
+                            <input type="file" name="ImageFile" class="form-control" required />
+                            <small class="text-muted">Hỗ trợ: .jpg, .png, .jpeg</small>
+                            @Html.ValidationMessageFor(model => model.ProductImage, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mô tả chi tiết</label>
+                            @Html.TextAreaFor(model => model.ProductDecription, new { @class = "form-control", @rows = "5", placeholder = "Nhập thông tin về động cơ, tính năng..." })
+                            @Html.ValidationMessageFor(model => model.ProductDecription, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3 border-top pt-3">
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary me-2" })
+                    <button type="submit" class="btn btn-success px-4">
+                        Lưu sản phẩm
+                    </button>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

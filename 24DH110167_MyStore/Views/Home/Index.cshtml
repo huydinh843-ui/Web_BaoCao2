@@ -1,0 +1,113 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.HomeProductVM
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bannner {
+        width: 100%;
+        height: 400px; /* chỉnh tùy ý */
+        background-image: url('../../content/banner/vf.jpg');
+        background-size: cover; /* quan trọng */
+        background-position: center; /* quan trọng */
+        background-repeat: no-repeat; /* tránh lặp ảnh */
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .banner-content {
+        text-align: center;
+    }
+
+    .btnBanner {
+        padding: 10px 20px;
+        background: DodgerBlue;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+    /* Mũi tên chuyển ảnh */
+    .banner-arrow {
+        position: absolute;
+        top: 32%;
+        transform: translateY(-50%);
+        font-size: 40px;
+        color: white;
+        background: rgba(0,0,0,0.3);
+        padding: 8px 15px;
+        border-radius: 50%;
+        cursor: pointer;
+        user-select: none;
+        transition: 0.3s;
+    }
+
+        .banner-arrow:hover {
+            background: rgba(0,0,0,0.6);
+        }
+
+    .arrow-left {
+        left: 20px;
+    }
+
+    .arrow-right {
+        right: 20px;
+    }
+</style>
+
+
+@*Phần Banner*@
+<section class="bannner" id="banner">
+    <!-- Mũi tên trái -->
+    <div class="banner-arrow arrow-left" onclick="prevBanner()">&#10094;</div>
+
+    <div class="banner-content">
+        <a href="#" class="btnBanner">Xem sản phẩm</a>
+    </div>
+
+    <!-- Mũi tên phải -->
+    <div class="banner-arrow arrow-right" onclick="nextBanner()">&#10095;</div>
+</section>
+
+@*Phần sản phẩm nổi bật*@
+@Html.Partial("PVFeatureProduct", Model)
+
+@*Phần sản phẩm mới*@
+@Html.Partial("PVNewProduct", Model)
+
+<script>
+    // Danh sách 3 ảnh banner
+    const images = [
+        "../../content/banner/vf.jpg",
+        "../../content/banner/vf6.jpg",
+        "../../content/banner/vf3.jpg"
+    ];
+
+    let index = 0;
+    const banner = document.getElementById("banner");
+
+    // Hàm đổi ảnh
+    function updateBanner() {
+        banner.style.backgroundImage = `url('${images[index]}')`;
+    }
+
+    // Ảnh tiếp theo
+    function nextBanner() {
+        index = (index + 1) % images.length;
+        updateBanner();
+    }
+
+    // Ảnh trước
+    function prevBanner() {
+        index = (index - 1 + images.length) % images.length;
+        updateBanner();
+    }
+
+    // Tự động chạy mỗi 5 giây
+    setInterval(nextBanner, 5000);
+
+    // Hiển thị ảnh đầu tiên
+    updateBanner();
+</script>

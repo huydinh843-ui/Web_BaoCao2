@@ -1,0 +1,116 @@
+﻿@model _24DH110167_MyStore.Models.OrderDetail
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    /* Căn giữa tiêu đề */
+    h2 {
+        text-align: center;
+        font-size: 26px;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    /* Khung chi tiết */
+    .dl-horizontal {
+        width: 60%;
+        margin: 0 auto; /* căn giữa khung */
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-sizing: border-box; /* đảm bảo khung bao toàn nội dung */
+
+    }
+
+        /* Chữ mô tả (dt) */
+        .dl-horizontal dt {
+            font-weight: bold;
+            width: 150px;
+            float: left;
+            clear: left;
+            padding: 10px 0;
+        }
+
+        /* Giá trị (dd) */
+        .dl-horizontal dd {
+            margin-left: 160px;
+            padding: 10px 0;
+        }
+
+        /* Ảnh sản phẩm nhỏ */
+        .dl-horizontal img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+    /* Link quay lại */
+    p a {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #007bff;
+        font-weight: bold;
+    }
+
+        p a:hover {
+            text-decoration: underline;
+        }
+</style>
+<div>
+    <h2>Chi tiết đơn hàng</h2>
+    <dl class="dl-horizontal">
+        <dt class="col-md-7">
+            Sản phẩm:
+        </dt>
+        <dd class="col-md-4">
+            @Html.DisplayFor(model => model.Product.ProductName)
+        </dd>
+        <dd class="col-md-7">
+            <img src="@Html.DisplayFor(model => model.Product.ProductImage)" />
+
+        </dd>
+
+        <dt class="col-md-7">
+            Số lượng:
+        </dt>
+        <dd class="col-md-4">
+            @Html.DisplayFor(model => model.Quantity)
+        </dd>
+
+        <dt class="col-md-7">
+            Tổng tiền:
+        </dt>
+
+        <dd class="col-md-4">
+            @Html.DisplayFor(model => model.UnitPrice)
+        </dd>
+
+        <dt class="col-md-7">
+            Phương thức thanh toán:
+        </dt>
+
+        <dd class="col-md-4">
+            @Html.DisplayFor(model => model.Order.PaymentStatus)
+        </dd>
+
+        <dt class="col-md-7">
+            Địa chỉ thanh toán:
+        </dt>
+
+        <dd class="col-md-8">
+                @Html.DisplayFor(model => model.Order.AddressDelivery)
+            </dd>
+
+    </dl>
+    <hr />
+    <p>
+        @Html.ActionLink("Quay lại trang lịch sử", "OrderHistory", null, new { @class = "btn btn-primary " })
+    </p>
+</div>

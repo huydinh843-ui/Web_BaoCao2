@@ -1,0 +1,119 @@
+﻿@model _24DH110167_MyStore.Models.Order
+@{
+    ViewBag.Title = "OrderSuccess";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    /* ===== KHUNG THÔNG TIN ĐƠN HÀNG ===== */
+    .order-info {
+        background: #ffffff;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        max-width: 1200px;
+        margin: 20px auto;
+        line-height: 1.6;
+    }
+
+        .order-info p {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .order-info strong {
+            color: #000;
+            font-weight: 600;
+        }
+
+    /* ===== TIÊU ĐỀ + NÚT QUAY LẠI ===== */
+    .order-header {
+        max-width: 400px;
+        margin: 30px 20px 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .order-header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .btn-back {
+        background: #f0f0f0;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        text-decoration: none;
+        color: #555;
+        transition: 0.2s;
+        border: 1px solid #ddd;
+    }
+
+        .btn-back:hover {
+            background: #e2e2e2;
+            color: #000;
+        }
+
+
+    .btn-back {
+        width: 100%;
+        text-align: center;
+    }
+
+    .order-info {
+        padding: 15px;
+    }
+    .table tbody img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+</style>
+
+<div class="order-info">
+    <h3>Thông tin đơn hàng</h3>
+    <p><strong>Mã đơn hàng:</strong> @Model.OrderID</p>
+    <p><strong>Ngày đặt hàng:</strong> @Model.OrderDate</p>
+    <p><strong>Tổng số tiền:</strong> @Model.TotalAmount</p>
+    <p><strong>Trạng thái thanh toán:</strong> @Model.PaymentStatus</p>
+    <p><strong>Phương thức thanh toán:</strong> @Model.PaymentMethod</p>
+    <p><strong>Phương thức giao hàng:</strong> @Model.ShippingMethod</p>
+    <p><strong>Địa chỉ giao hàng:</strong> @Model.ShippingAddress</p>
+
+
+
+
+    <h3>Chi tiết đơn hàng</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th colspan="2">Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Tổng giá</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@item.Product.ProductName</td>
+                    <td><img src="@item.Product.ProductImage" /></td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice</td>
+                    <td>@item.Order.TotalAmount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+
+    <header class="order-header">
+        <a href="@Url.Action("OrderHistory","OrderDetails")" class="btn-back">Lịch Sử Đơn Hàng</a>
+        <a href="@Url.Action("Index","Home")" class="btn-back">Tiếp tục mua hàng</a>
+    </header>
+</div>

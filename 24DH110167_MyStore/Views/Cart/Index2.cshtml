@@ -1,0 +1,121 @@
+﻿@model _24DH110167_MyStore.Models.ViewModel.Cart
+
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .shoppingcart {
+        background-color: white;
+        padding: 30px 300px;
+    }
+
+        .shoppingcart tr {
+            font-size: smaller;
+        }
+
+    .cart-section {
+
+        background-color: white;
+        border: 1px groove #ffffff;
+        border-radius: 10px;
+        padding: 10px 5px;
+        margin: 10px;
+    }
+
+    .cart-button {
+        width: 250px;
+        border: 1px solid azure;
+        margin: 5px;
+    }
+</style>
+<script language="JavaScript">
+    function cartUpdateQuantity(id, newQuantity) {
+        if (newQuantity < 1) return;
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = '@Url.Action("UpdateQuantity","Cart")';
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+        form.appendChild(idInput);
+
+        const quantityInput = document.createElement('input');
+        quantityInput.type = 'hidden';
+        quantityInput.name = 'quantity';
+        quantityInput.value = newQuantity;
+        form.appendChild(quantityInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+@*Không phân sản phẩm theo Category*@
+
+<div class="shoppingcart">
+    
+    @if (!Model.Items.Any())
+    {<p>Bạn chưa có sản phẩm nào trong giỏ!</p> }
+    else
+    {
+    <div class="col-md-12 cart-section">
+        <h2>Giỏ Hàng</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th colspan="2">Sản Phẩm</th>
+                    <th>Số Lượng</th>
+                    <th>Đơn Giá</th>
+                    <th>Thành Tiền</th>
+                    <th title="Xóa tất cả mặt hàng trong giỏ">
+                        <a href="@Url.Action("ClearCart","Cart",null)">
+                            <img src="~/Content/banner/delete.png" style="max-height:20px;" />
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td><img src="@item.ProductImage" alt="@item.ProductName" style="max-height:80px;" /></td>
+                        <td class="col-md-3">@item.ProductName</td>
+                        <td>
+                            @using (Html.BeginForm("UpdateQuantity", "Cart", FormMethod.Post))
+                            {
+                                <input type="hidden" name="id" value="@item.ProductID" />
+                                <button type="button" style="width:20px;" onclick="cartUpdateQuantity(@item.ProductID,@item.Quantity -1)">-</button>
+                                <input type="number" name="quantity" value="@item.Quantity.ToString("N0")" min="1" max="100" style="width:40px; text-align:right;" readonly />
+                                <button type="button" style="width:20px;" onclick="cartUpdateQuantity(@item.ProductID,@item.Quantity +1)">+</button>
+                            }
+                        </td>
+
+                        <td>@item.UnitPrice.ToString("N0")</td>
+                        <td>@item.TotalPrice.ToString("N0")</td>
+                        <td>
+                            <a href="@Url.Action("RemoveFromCart","Cart", new { id = item.ProductID })">
+                                <img src="~/Content/banner/delete.png" style="max-height:20px;" />
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div>
+            <strong>
+                Tổng giá trị: &nbsp;
+                <span style="color:red;">@Model.TotalValue().ToString("N0")</span>
+            </strong>
+        </div>
+        <div class="cart-section">@Html.ActionLink("Mua Hàng", "Checkout", "Order", null, new { @class = "btn btn-danger cart-button" }) </div>
+        
+    </div>       
+    }  
+    <div>@Html.ActionLink("Tiếp Tục Mua Hàng", "Index", "Home", null, new { @class = "btn btn-warning cart-button" }) </div>
+
+</div>
+
