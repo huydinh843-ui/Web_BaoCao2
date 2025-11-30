@@ -18,7 +18,7 @@ namespace _24DH110167_MyStore.Models.ViewModel
 
         //Các thuộc tính hỗ trợ phân trang
         public int PageNumber { get; set; } //trang hiện tại
-        public int PageSize { get; set; } = 3;//Số sản phẩm mỗi trang
+        public int PageSize { get; set; } = 5;//Số sản phẩm mỗi trang
 
         //Danh sách 8 sản phẩm cùng danh mục
         public PagedList.IPagedList<Product> RelatedProducts { get; set; }

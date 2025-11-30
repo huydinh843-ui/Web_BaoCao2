@@ -8,12 +8,18 @@ namespace _24DH110167_MyStore.Models.ViewModel
 {
     public class CheckoutVM //Lưu thông tin form Checkout
     {
+        public CheckoutVM()
+        {
+            OrderDate = DateTime.Now;              // Lấy đúng ngày giờ hiện tại
+        
+        }  
+        
         public List<CartItem> CartItems { get; set; }
 
         public int CustomerID { get; set; }
 
         [Display(Name = "Ngày đặt hàng")]
-        public System.DateTime OrderDate { get; set; }
+        public DateTime OrderDate { get; set; }
 
         [Display(Name = "Tổng giá trị")]
         public decimal TotalAmount { get; set; }

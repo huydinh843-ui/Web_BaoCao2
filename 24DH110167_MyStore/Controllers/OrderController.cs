@@ -1,5 +1,6 @@
 ﻿using _24DH110167_MyStore.Models;
 using _24DH110167_MyStore.Models.ViewModel;
+using Antlr.Runtime.Misc;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
@@ -7,6 +8,7 @@ using System.Data.Entity.Validation;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using static System.Collections.Specialized.BitVector32;
 
 namespace _24DH110167_MyStore.Controllers
 {
@@ -37,6 +39,8 @@ namespace _24DH110167_MyStore.Controllers
             {
                 return RedirectToAction("Login", "Account");
             }
+
+
 
             // Lấy thông tin khách hàng từ CSDL, nếu chưa chuyển hướng tới trang đăng nhập
             // Nếu có rồi thì lấy địa chỉ của khách hàng và gán vào ShippingAddress của CheckoutVM
@@ -76,15 +80,15 @@ namespace _24DH110167_MyStore.Controllers
                 if (customer == null) { return RedirectToAction("Login", "Account"); }
 
                 //Nếu người dùng chọn thanh toán bằng PayPal, điều hướng tới trang PaymentWithPaypal
-                if (model.PaymentMethod == "Paypal") { return RedirectToAction("PaymentWithPaypal", "PayPal", model); }
+               // if (model.PaymentMethod == "Paypal") { return RedirectToAction("PaymentWithPaypal", "PayPal", model); }
 
                 //Thiết lập PaymentStatus dựa trên PaymentMethod
                 string paymentStatus = "Chưa thanh toán";
                 switch (model.PaymentMethod)
                 {
-                    case "Tiền mặt": paymentStatus = "Thanh toán tiền mặt!"; break;
+                    case "Tiền mặt": paymentStatus = "Tiền mặt"; break;
                     case "Paypal": paymentStatus = "Thanh toán paypal!"; break;
-                    case "Mua trước trả sau": paymentStatus = "Trả góp!"; break;
+                    case "Mua trước trả sau": paymentStatus = "Trả góp"; break;
                     default: paymentStatus = "Chưa thanh toán!"; break;
                 }
 
@@ -93,18 +97,17 @@ namespace _24DH110167_MyStore.Controllers
                 {
                     CustomerID = customer.CustomerID,
                     OrderDate = model.OrderDate,
-                    TotalAmount = model.TotalAmount,
+                    TotalAmount = cart.Items.Sum(item => item.TotalPrice),
                     PaymentStatus = paymentStatus,
                     PaymentMethod = model.PaymentMethod,
                     ShippingMethod = model.ShippingMethod,
-                    AddressDelivery = model.ShippingAddress,
                     ShippingAddress = model.ShippingAddress,
+                    AddressDelivery = model.ShippingAddress,
                     OrderDetails = cart.Items.Select(item => new OrderDetail
                     {
                         ProductID = item.ProductID,
                         Quantity = item.Quantity,
-                        UnitPrice = item.UnitPrice,
-                        TotalPrice = item.TotalPrice,
+                        UnitPrice = item.UnitPrice
                     }).ToList()
                 };
 

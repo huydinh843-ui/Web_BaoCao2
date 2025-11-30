@@ -1,0 +1,53 @@
+﻿@model _24DH110167_MyStore.Models.Order
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container mt-6">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="m-0 text-uppercase">Chi tiết đơn hàng #@Model.OrderID</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h5 class="text-primary border-bottom pb-2">Thông tin khách hàng</h5>
+                    <p><strong>Họ tên:</strong> @(Model.Customer != null ? Model.Customer.CustomerName : "Khách vãng lai")</p>
+                    <p><strong>Điện thoại:</strong> @(Model.Customer != null ? Model.Customer.CustomerPhone : "N/A")</p>
+                    @* Sửa tên trường thành AddressDelivery *@
+                    <p><strong>Địa chỉ giao hàng:</strong> @Model.AddressDelivery</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-primary border-bottom pb-2">Thông tin thanh toán</h5>
+
+                    
+                    <p><strong>Ngày đặt hàng:</strong> @Model.OrderDate.ToString("dd/MM/yyyy")</p>
+                    <p>
+                        <strong>Phương thức thanh toán:</strong>
+                        @* SỬA LỖI: Dùng thuộc tính chuỗi PaymentStatus có sẵn trong Model Order *@
+                        @Model.PaymentStatus
+                    </p>
+
+                    @* Loại bỏ các thuộc tính không có như PaymentMethod và DeliveryMethod *@
+                </div>
+            </div>
+
+            <h5 class="text-primary border-bottom pb-2">Danh sách sản phẩm</h5>
+            @Html.Partial("PVOrderDetails", Model.OrderDetails)
+
+            <div class="row mt-3">
+                <div class="col-md-12 text-end">
+                    <h4 class="fw-bold">TỔNG CỘNG: <span class="text-danger">@String.Format("{0:N0} VND", Model.TotalAmount)</span></h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer text-end">
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</div>

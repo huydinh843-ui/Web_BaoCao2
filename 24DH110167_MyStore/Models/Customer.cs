@@ -26,6 +26,7 @@ namespace _24DH110167_MyStore.Models
         public string CustomerEmail { get; set; }
         public string CustomerAddress { get; set; }
         public string Username { get; set; }
+        public string Gender { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Order> Orders { get; set; }

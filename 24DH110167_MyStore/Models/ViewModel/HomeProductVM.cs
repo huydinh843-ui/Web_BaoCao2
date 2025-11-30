@@ -15,14 +15,15 @@ namespace _24DH110167_MyStore.Models.ViewModel
 
         //các thuộc tính hỗ trợ phân trang
         public int PageNumber { get; set; } // trang hiện tại   
-        public int PageSize { get; set; } = 10;// số sản phẩm trên mỗi trang
+        public int PageSize { get; set; } // số sản phẩm trên mỗi trang
 
-        //danh sách sản phẩm nổi bật
+        
+        //danh sách sản phẩm mới đã phân trang
         public PagedList.IPagedList<Product> FeaturedProducts { get; set; }
         //public List<Product> FeaturedProducts { get; set; }
 
-        //danh sách sản phẩm mới đã phân trang
-        //public PagedList.IPagedList<Product> NewProducts { get; set; }
+        //danh sách sản phẩm 
+        public PagedList.IPagedList<Product> NewProducts { get; set; }
 
     }
 }

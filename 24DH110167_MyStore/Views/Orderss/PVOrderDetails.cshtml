@@ -1,0 +1,52 @@
+﻿@model IEnumerable<_24DH110167_MyStore.Models.OrderDetail>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Hình ảnh</th>
+                <th class="text-center">Số lượng</th>
+                <th class="text-end">Đơn giá</th>
+                <th class="text-end">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="vertical-align: middle;">
+                        @if (item.Product != null)
+                        {
+                            <strong>@item.Product.ProductName</strong>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Sản phẩm đã bị xóa</span>
+                        }
+                    </td>
+                    <td style="vertical-align: middle;">
+                        @if (item.Product != null && !string.IsNullOrEmpty(item.Product.ProductImage))
+                        {
+                            <img src="@item.Product.ProductImage" style="width: 60px; height: auto; border-radius: 4px;" />
+                        }
+                        else
+                        {
+                            <span>Không có ảnh</span>
+                        }
+                    </td>
+                    <td class="text-center" style="vertical-align: middle;">@item.Quantity</td>
+                    <td class="text-end" style="vertical-align: middle;">@String.Format("{0:N0} VND", item.UnitPrice)</td>
+                    <td class="text-end" style="vertical-align: middle; font-weight: bold;">
+                        @String.Format("{0:N0} VND", item.Quantity * item.UnitPrice)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">Không có sản phẩm nào trong đơn hàng này.</div>
+}

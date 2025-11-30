@@ -11,6 +11,7 @@ namespace _24DH110167_MyStore.Models.ViewModel
         //Tiêu trí đễ search the tê, mô tả sản phẩm
         //hoặc loại sản phẩm
         public string SearchTerm { get; set; }
+
         //Các tiêu chí để search theo giá
         public decimal? MinPrice { get; set; }
         public decimal? MaxPrice { get; set; }

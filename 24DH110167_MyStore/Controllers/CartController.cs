@@ -50,23 +50,31 @@ namespace _24DH110167_MyStore.Controllers
             return View(cart);
         }
 
-
+       
         // Thêm sản phẩm vào giỏ
-      
-        public ActionResult AddToCart(int productId, int quantity = 1)
+
+        public ActionResult AddToCart(int productId, int quantity, string action)
         {
             var product = db.Products.Find(productId);
 
             if (product != null)
             {
-                var cartService = GetCartService();
-                var categoryName = product.Category != null ? product.Category.CategoryName : "Khác";
+                var cart = GetCartService().GetCart();
+                var category = product.Category?.CategoryName ?? "Khác";
 
-                cartService.GetCart().AddItem(product.ProductID, product.ProductImage, product.ProductName, product.ProductPrice, quantity, categoryName);
+                cart.AddItem(productId, product.ProductImage, product.ProductName, product.ProductPrice, quantity, category);
             }
-            return RedirectToAction("Index2", "Cart");
+            // 2. Nếu nhấn "Mua hàng" → redirect Checkout
+            if (action == "add")
+            {
+                return RedirectToAction("Checkout", "Order");
+            }
+            if (action == "buy")
+                return RedirectToAction("Index2", "Cart");
+
+            return RedirectToAction("ProductDetails", new { id = productId });
         }
-        
+
         // Xóa sản phẩm khỏi giỏ
         public ActionResult RemoveFromCart(int id)
         {
@@ -92,6 +100,18 @@ namespace _24DH110167_MyStore.Controllers
 
             return RedirectToAction("Index2");
         }
-       
+        // Lấy số lượng sản phẩm trong giỏ hàng (dưới dạng JSON)
+        public ActionResult CartCount()
+        {
+            var cart = Session["Cart"] as Cart;
+
+            int count = 0;
+            if (cart != null)
+            {
+                count = cart.Items.Sum(x => x.Quantity);
+            }
+
+            return Json(new { count = count }, JsonRequestBehavior.AllowGet);
+        }
     }
 }

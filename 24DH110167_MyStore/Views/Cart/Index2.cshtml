@@ -7,29 +7,178 @@
 }
 
 <style>
+    /* ============================================
+   GIỎ HÀNG - GIAO DIỆN XANH HIỆN ĐẠI
+============================================ */
     .shoppingcart {
-        background-color: white;
-        padding: 30px 300px;
+        padding: 30px;
+        background: #e9f3ff;
+        border-radius: 14px;
+        font-family: "Inter", sans-serif;
+        animation: fadeIn 0.5s ease-in-out;
     }
 
-        .shoppingcart tr {
-            font-size: smaller;
+    /* Khối chính */
+    .cart-section {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(0, 123, 255, 0.12);
+        margin-bottom: 20px;
+        transition: 0.3s ease;
+    }
+
+        .cart-section:hover {
+            box-shadow: 0 6px 22px rgba(0, 123, 255, 0.18);
         }
 
-    .cart-section {
+        /* Tiêu đề */
+        .cart-section h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0056b3;
+            margin-bottom: 15px;
+        }
 
-        background-color: white;
-        border: 1px groove #ffffff;
-        border-radius: 10px;
-        padding: 10px 5px;
-        margin: 10px;
+    /* ============================================
+   BẢNG SẢN PHẨM
+============================================ */
+    .table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 12px;
     }
 
+        .table thead th {
+            background: #d6e8ff;
+            color: #004085;
+            padding: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .table tbody tr {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+            transition: 0.25s ease;
+        }
+
+            .table tbody tr:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 5px 18px rgba(0, 123, 255, 0.18);
+            }
+
+        .table td {
+            padding: 15px;
+            vertical-align: middle !important;
+            color: #333;
+            font-size: 15px;
+        }
+
+        /* Ảnh sản phẩm */
+        .table img {
+            border-radius: 8px;
+            max-height: 80px;
+            width: auto;
+            transition: 0.3s ease;
+        }
+
+            .table img:hover {
+                transform: scale(1.07);
+            }
+
+        /* ============================================
+   NÚT TĂNG GIẢM SỐ LƯỢNG
+============================================ */
+        .table button {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #e2edff;
+            border: none;
+            font-size: 18px;
+            color: #0056b3;
+            cursor: pointer;
+            transition: 0.25s ease;
+            font-weight: bold;
+        }
+
+            .table button:hover {
+                background: #c7dcff;
+                transform: scale(1.1);
+            }
+
+        /* Ô nhập số lượng */
+        .table input[type="number"] {
+            width: 48px;
+            border: 1px solid #bcd0ff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            font-size: 14px;
+            color: #004085;
+            background: #f1f7ff;
+        }
+
+        /* ============================================
+   NÚT XÓA
+============================================ */
+        .table a img {
+            width: 22px;
+            opacity: 0.8;
+            transition: 0.25s ease;
+        }
+
+            .table a img:hover {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+
+    /* ============================================
+   TỔNG GIÁ
+============================================ */
+    .shoppingcart strong span {
+        font-size: 24px;
+        font-weight: 700;
+        color: #d63384;
+    }
+
+    /* ============================================
+   NÚT HÀNH ĐỘNG
+============================================ */
     .cart-button {
-        width: 250px;
-        border: 1px solid azure;
-        margin: 5px;
+        padding: 12px 24px;
+        font-size: 18px;
+        border-radius: 12px !important;
+        font-weight: 700;
+        border: none !important;
+        width: 30%;
+        transition: 0.3s ease;
     }
+
+    /* Mua hàng – màu xanh đậm */
+    .btn-danger.cart-button {
+        background: #0069d9 !important;
+        color: white !important;
+    }
+
+        .btn-danger.cart-button:hover {
+            background: #0056b3 !important;
+            transform: translateY(-3px);
+        }
+
+    /* Tiếp tục mua hàng – màu xanh nhạt */
+    .btn-warning.cart-button {
+        background: #4dabf7 !important;
+        color: white !important;
+    }
+
+        .btn-warning.cart-button:hover {
+            background: #339af0 !important;
+            transform: translateY(-3px);
+        }
 </style>
 <script language="JavaScript">
     function cartUpdateQuantity(id, newQuantity) {
@@ -72,9 +221,7 @@
                     <th>Đơn Giá</th>
                     <th>Thành Tiền</th>
                     <th title="Xóa tất cả mặt hàng trong giỏ">
-                        <a href="@Url.Action("ClearCart","Cart",null)">
-                            <img src="~/Content/banner/delete.png" style="max-height:20px;" />
-                        </a>
+                        <a href="@Url.Action("ClearCart","Cart",null)"> Xóa </a>
                     </th>
                 </tr>
             </thead>
@@ -83,7 +230,7 @@
                 {
                     <tr>
                         <td><img src="@item.ProductImage" alt="@item.ProductName" style="max-height:80px;" /></td>
-                        <td class="col-md-3">@item.ProductName</td>
+                        <td >@item.ProductName</td>
                         <td>
                             @using (Html.BeginForm("UpdateQuantity", "Cart", FormMethod.Post))
                             {
@@ -107,8 +254,8 @@
         </table>
         <div>
             <strong>
-                Tổng giá trị: &nbsp;
-                <span style="color:red;">@Model.TotalValue().ToString("N0")</span>
+                Tổng giá trị: &nbsp; 
+                <span style="color:red;">@Model.TotalValue().ToString("N0") VND</span> 
             </strong>
         </div>
         <div class="cart-section">@Html.ActionLink("Mua Hàng", "Checkout", "Order", null, new { @class = "btn btn-danger cart-button" }) </div>

@@ -93,22 +93,67 @@ namespace _24DH112135_MyStore.Controllers
 
         public ActionResult Profile()
         {
-            if (Session["Username"] == null)
+            var username = User.Identity.Name;
+
+            var user = db.Users.FirstOrDefault(u => u.Username == username);
+            var customer = db.Customers.FirstOrDefault(c => c.Username == username);
+
+            if (user == null || customer == null)
+                return HttpNotFound();
+
+            var model = new ProfileVM
             {
-                return RedirectToAction("Login", "Account");
-            }
+                Username = user.Username,
+                CustomerName = customer.CustomerName,
+                CustomerEmail = customer.CustomerEmail,
+                CustomerPhone = customer.CustomerPhone,
+                CustomerAddress = customer.CustomerAddress,
+                Gender = customer.Gender,
+                AvatarUrl = user.AvatarUrl,
+                CoverUrl = user.CoverUrl
+            };
 
-            string username = Session["Username"].ToString();
-
-            var customer = db.Customers.SingleOrDefault(c => c.Username == username);
-
-            if (customer == null)
-            {
-                return RedirectToAction("Login", "Account");
-            }
-
-            return View(customer);
+            return View(model);
         }
+
+        [HttpPost]
+        public ActionResult Profile(ProfileVM model, HttpPostedFileBase AvatarFile, HttpPostedFileBase CoverFile)
+        {
+            var user = db.Users.FirstOrDefault(u => u.Username == model.Username);
+            var customer = db.Customers.FirstOrDefault(c => c.Username == model.Username);
+
+            if (user == null || customer == null)
+                return HttpNotFound();
+
+            // Lưu ảnh avatar
+            if (AvatarFile != null && AvatarFile.ContentLength > 0)
+            {
+                string path = "/Uploads/Avatar/" + AvatarFile.FileName;
+                AvatarFile.SaveAs(Server.MapPath(path));
+                user.AvatarUrl = path;
+            }
+
+            // Lưu ảnh cover
+            if (CoverFile != null && CoverFile.ContentLength > 0)
+            {
+                string path2 = "/Uploads/Cover/" + CoverFile.FileName;
+                CoverFile.SaveAs(Server.MapPath(path2));
+                user.CoverUrl = path2;
+            }
+
+            // Cập nhật thông tin Customer
+            customer.CustomerName = model.CustomerName;
+            customer.CustomerEmail = model.CustomerEmail;
+            customer.CustomerPhone = model.CustomerPhone;
+            customer.CustomerAddress = model.CustomerAddress;
+            customer.Gender = model.Gender;
+
+            db.SaveChanges();
+
+            TempData["msg"] = "Cập nhật thành công!";
+            return RedirectToAction("Profile");
+        }
+
         public ActionResult Logout()
         {
             FormsAuthentication.SignOut();

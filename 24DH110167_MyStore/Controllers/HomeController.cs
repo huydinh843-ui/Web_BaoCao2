@@ -30,12 +30,12 @@ namespace _24DH110167_MyStore.Controllers
             //Đoạn code liên quan đến phân trang
             //Lấy số trang hiện tại (mặc định là trang 1 nếu không có giá trị)
             int PageNumber = page ?? 1;
-            int PageSize = 6;//số sản phẩm trên mỗi trang   
+            int PageSize = 10;//số sản phẩm trên mỗi trang   
 
             //Lấy top 10, sản phẩm bán chạy nhất
-            model.FeaturedProducts = products.OrderBy(p => p.OrderDetails.Count()).Take(10).ToPagedList(PageNumber, PageSize);
+            model.FeaturedProducts = products.OrderBy(p => p.OrderDetails.Count()).Take(20).ToPagedList(PageNumber, PageSize);
             ////Lấy 20 sản phẩm bán ế nhất
-            //model.NewProducts = products.OrderBy(p => p.OrderDetails.Count()).Take(20).ToPagedList(PageNumber, PageSize);
+            model.NewProducts = products.OrderBy(p => p.OrderDetails.Count()).Take(30).ToPagedList(PageNumber, PageSize);
             return View(model);
         }      
 

@@ -1,159 +1,102 @@
-﻿
+﻿@model _24DH110167_MyStore.Models.ViewModel.HomeProductVM
+@using PagedList.Mvc;
+
 <style>
-        .vinfast-section {
-        padding: 40px 0;
-        background: white;
-        font-family: Arial, sans-serif;
-    }
-
-    /* Tiêu đề */
-    .vin-title {
-        text-align: center;
-        font-size: 28px;
-        font-weight: 700;
-        color: #004A9F;
-        margin-bottom: 30px;
-    }
-
-    /* Bố cục 2 cột */
-    .vin-container {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        padding: 0 40px;
-        gap: 30px;
-    }
-
-    /* Cột trái: Ảnh */
-    .vin-image img {
+    .listProduct {
         width: 100%;
-        max-width: 650px;
-        border-radius: 5px;
-        object-fit: cover;
+        max-width: 1200px; /* Căn giữa không bị kéo to */
+        margin: 20px auto;
     }
-
-    /* Cột phải: nội dung */
-    .vin-content h3 {
-        color: #004A9F;
-        font-weight: bold;
-        margin-bottom: 15px;
-    }
-
-    .vin-content ul {
-        padding-left: 20px;
-    }
-
-    .vin-content li {
-        margin-bottom: 8px;
-        font-size: 16px;
-    }
-
-    /* 4 lợi ích */
-    .vin-benefit-container {
+ /* Cuộn ngang */
+    .list-container {
         display: flex;
-        justify-content: space-between;
-        text-align: center;
-        margin-top: 40px;
-        padding: 0 50px;
-        gap: 20px;
+        gap: 18px;
+        padding-bottom: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
     }
 
-    .benefit-item {
-        width: 23%;
+        .list-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .list-container::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+    /* Mỗi sản phẩm */
+    .lproduct-item {
+        flex: 0 0 180px; /* Tỉ lệ chuẩn */
+        background: #fff;
+        border-radius: 10px;
+        border: 1px solid #eee;
+        overflow: hidden;
+        scroll-snap-align: start;
+        transition: 0.3s;
     }
 
-    .benefit-icon {
-        font-size: 40px;
-        color: #007BFF;
-        margin-bottom: 10px;
+        .lproduct-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Ảnh sản phẩm */
+        .lproduct-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            background: #fafafa;
+            padding: 12px;
+        }
+
+    /* Nội dung */
+    .lproduct-content {
+        padding: 10px;
     }
 
-    .benefit-item h4 {
-        font-size: 18px;
+    .prodPrice {
+        font-size: 16px;
         font-weight: bold;
-        color: #004A9F;
-        margin-bottom: 8px;
+        color: #ff424e;
     }
 
-    .benefit-item p {
-        color: #555;
+    .prodName {
         font-size: 14px;
-        line-height: 1.5;
+        min-height: 36px;
+        margin: 5px 0;
     }
 
-
-
-        .vin-image img {
-            max-width: 100%;
-        }
-
-        .vin-benefit-container {
-            flex-wrap: wrap;
-        }
-
-        .benefit-item {
-            width: 45%;
-            margin-bottom: 25px;
-        }
-
-
+    .prodSale {
+        font-size: 12px;
+        color: #757575;
+    }
 </style>
 
 
-<section class="vinfast-section">
 
-    <h2 class="vin-title">VINFAST </h2>
 
-    <div class="vin-container">
+@if (Model.NewProducts != null && Model.NewProducts.Any())
+{
+    <section class="listProduct">
 
-        <!-- Cột trái: Ảnh -->
-        <div class="vin-image">
-            <img src="~/Content/banner/vf.jpg" alt="Vinfast">
+        <div class="list-container">
+            @foreach (var product in Model.NewProducts)
+            {
+                <div class="lproduct-item">
+
+                    <a href="@Url.Action("ProductDetails", "Home", new { id = product.ProductID })" class="item-link">
+                        <img src="@Html.DisplayFor(modelItem => product.ProductImage)" />
+                    </a>
+
+                    <div class="lproduct-content">
+                        <p class="prodName">@Html.DisplayFor(modelItem => product.ProductName)</p>
+                        <p class="prodPrice">@product.ProductPrice.ToString("N0") VND</p>
+                        <p class="prodSale">Đã bán: @product.OrderDetails.Count</p>
+                    </div>
+
+                </div>
+            }
         </div>
-
-        <!-- Cột phải: Nội dung -->
-        <div class="vin-content">
-            <h3>Khi mua xe tại VINFAST quý khách hàng sẽ được những lợi ích sau:</h3>
-
-            <ul>
-                <li>Vị trí thuận lợi, dễ tìm kiếm.</li>
-                <li>Giá xe VINFAST luôn tốt nhất.</li>
-                <li>Liên tục tổ chức chương trình khuyến mãi mua xe VINFAST theo tháng.</li>
-                <li>Săn xe Lướt Miễn phí.</li>
-                <li>Đội ngũ tư vấn bán hàng tận tâm, chuyên nghiệp, nhiệt tình.</li>
-                <li>Hỗ trợ mua xe VINFAST trả góp lãi suất thấp, thủ tục đơn giản.</li>
-                <li>Luôn sẵn xe đủ màu, giao xe ngay trong ngày.</li>
-            </ul>
-        </div>
-
-    </div>
-
-    <!-- 4 Ưu điểm -->
-    <div class="vin-benefit-container">
-
-        <div class="benefit-item">
-            <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
-            <h4>Thanh toán & Nhận xe nhanh chóng</h4>
-            <p>Chúng tôi luôn cam kết mang lại mức giá ưu đãi nhất cho Quý khách với thời gian giao xe ô tô nhanh chóng.</p>
-        </div>
-
-        <div class="benefit-item">
-            <div class="benefit-icon"><i class="fa-solid fa-shield"></i></div>
-            <h4>Lái thử tận nhà</h4>
-            <p>Chúng tôi luôn cam kết hỗ trợ Quý khách hàng lái thử xe trước khi mua để lựa chọn được chiếc xe ưng ý nhất.</p>
-        </div>
-
-        <div class="benefit-item">
-            <div class="benefit-icon"><i class="fa-solid fa-piggy-bank"></i></div>
-            <h4>Hỗ trợ trả góp lên tới 85%</h4>
-            <p>Hỗ trợ trả góp với lãi suất ưu đãi, chúng tôi luôn mang đến lợi ích tốt nhất cho Khách hàng.</p>
-        </div>
-
-        <div class="benefit-item">
-            <div class="benefit-icon"><i class="fa-solid fa-gift"></i></div>
-            <h4>Chương trình khuyến mãi</h4>
-            <p>Chúng tôi luôn cung cấp cho Quý khách hàng các khuyến mãi, ưu đãi hấp dẫn từ Hãng và Đại lý.</p>
-        </div>
-
-    </div>
-</section>
+    </section>
+}

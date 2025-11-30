@@ -5,14 +5,13 @@
 }
 
 <style>
-    .bannner {
-        width: 100%;
-        height: 400px; /* chỉnh tùy ý */
+    .banner {
+        width: 90%;
+        height: 700px; /* chỉnh tùy ý */
         background-image: url('../../content/banner/vf.jpg');
         background-size: cover; /* quan trọng */
         background-position: center; /* quan trọng */
-        background-repeat: no-repeat; /* tránh lặp ảnh */
-
+        background-repeat: no-repeat; /* tránh lặp ảnh */       
         display: flex;
         justify-content: center;
         align-items: center;
@@ -20,19 +19,12 @@
 
     .banner-content {
         text-align: center;
-    }
 
-    .btnBanner {
-        padding: 10px 20px;
-        background: DodgerBlue;
-        color: white;
-        text-decoration: none;
-        border-radius: 8px;
-    }
+    }   
     /* Mũi tên chuyển ảnh */
     .banner-arrow {
         position: absolute;
-        top: 32%;
+        top: 45%;
         transform: translateY(-50%);
         font-size: 40px;
         color: white;
@@ -49,33 +41,82 @@
         }
 
     .arrow-left {
-        left: 20px;
+        left: 150px;
     }
 
     .arrow-right {
-        right: 20px;
+        right: 150px;
+    }
+
+    /*Style cho phần Search*/
+    .search-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 10px;
+    }
+
+    .search-input {
+        width: 500px;
+        padding: 10px;
+        border: 1px solid #808080;
+        border-radius: 5px 0 0 5px;
+    }
+
+    .search-button {
+        padding: 10px 20px;
+        background-color: DodgerBlue;
+        border: none;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+    }
+
+        .search-button:hover {
+            background-color: #555;
+        }
+
+    .searchProd {
+        text-align: center;
+    }
+
+    #searchProd h2 {
+        font-size: 2em;
+        margin-bottom: 20px;
+        color: brown;
     }
 </style>
 
 
 @*Phần Banner*@
-<section class="bannner" id="banner">
+<section class="banner" id="banner">
     <!-- Mũi tên trái -->
     <div class="banner-arrow arrow-left" onclick="prevBanner()">&#10094;</div>
-
-    <div class="banner-content">
-        <a href="#" class="btnBanner">Xem sản phẩm</a>
-    </div>
-
+    
+    <div class="banner-content"></div>   
     <!-- Mũi tên phải -->
     <div class="banner-arrow arrow-right" onclick="nextBanner()">&#10095;</div>
 </section>
+@*Phần tìm kiếm sản phẩm*@
+<section class="container-fluid searchProd">
+
+    @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+    {
+        <div class="form-group search-container">
+            @Html.TextBoxFor(m => m.SearchTerm, new { @class = "search-input", placeholder = "Nhập tên xe " })
+            <button type="submit" class="search-button">Tìm kiếm</button>
+        </div>
+    }
+</section>
+
 
 @*Phần sản phẩm nổi bật*@
 @Html.Partial("PVFeatureProduct", Model)
 
 @*Phần sản phẩm mới*@
 @Html.Partial("PVNewProduct", Model)
+
+@*Phần sản thông tin *@
+@Html.Partial("PVInfo", Model)
 
 <script>
     // Danh sách 3 ảnh banner

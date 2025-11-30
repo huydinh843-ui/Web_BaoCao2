@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Lập trình Web\BE\web cáo cáo\24DH110167_MyStore-master\24DH110167_MyStore\Models\VFsStoreModel.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\Users\dinhh\OneDrive\Desktop\VFsStore\Web_BaoCao2\24DH110167_MyStore\Models\VFsStoreModel.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

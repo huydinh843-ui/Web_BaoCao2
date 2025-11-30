@@ -1,128 +1,125 @@
-﻿@model IEnumerable<_24DH110167_MyStore.Models.OrderDetail>
+﻿@model _24DH110167_MyStore.Models.ViewModel.ProfileVM
 @{
     ViewBag.Title = "Profile";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <style>
-    .account-container {
-        display: flex;
-        gap: 25px;
-    }
-
-    .account-left, .account-right {
-        background: white;
-        padding: 25px;
-        border-radius: 10px;
-    }
-
-    .account-left {
+    /* Căn giữa toàn trang */
+    form {
         width: 60%;
+        margin: auto;
     }
 
-    .account-right {
-        width: 40%;
+    /* Avatar */
+    .avatar-box {
+        width: 150px;
+        height: 150px;
+        margin: 20px auto;
+        position: relative;
     }
 
-    .profile-avatar {
-        text-align: center;
-        margin-bottom: 20px;
+    .avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%; /* làm tròn 100% */
+        border: 4px solid #ddd;
+        object-fit: cover; /* không méo ảnh */
+        box-shadow: 0 0 10px #ccc;
     }
 
-        .profile-avatar img {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
+    /* Nút đổi avatar */
+    .change-avatar {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: #000000a8;
+        color: white;
+        padding: 8px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+        .change-avatar:hover {
+            background: #007bff;
         }
 
-    .form-group {
-        margin-bottom: 15px;
-    }
-
-    .form-control {
-        width: 100%;
-        padding: 8px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-    }
-
-    .info-box {
-        display: flex;
-        justify-content: space-between;
-        padding: 15px;
-        background: #f9f9f9;
-        margin-bottom: 15px;
+    /* Khung form */
+    .profile-card {
+        background: #fff;
+        padding: 20px;
         border-radius: 10px;
+        box-shadow: 0 0 10px #cccccc85;
     }
 
-    .btn-edit {
-        background: #e6e6e6;
+    /* Nút lưu */
+    .btn-save {
+        width: 15%;
+        background: #007bff;
+        padding: 10px;
         border: none;
-        padding: 8px 15px;
-        border-radius: 8px;
+        color: white;
+        border-radius: 6px;
+        font-size: 18px;
+        transition: 0.3s;
     }
+
+        .btn-save:hover {
+            background: #218838;
+        }
 </style>
-
-
-<div class="account-container">
-
-    <!-- Cột trái: Thông tin cá nhân -->
-    <div class="account-left">
-        <h3>Thông tin cá nhân</h3>
-
-        <div class="profile-avatar">
-            <img src="https://via.placeholder.com/100" />
-        </div>
-
-        <div class="form-group">
-            <label>Họ & Tên</label>
-            <input type="text" class="form-control" value="@Model.CustomerName" readonly />
-        </div>
-
-        <div class="form-group">
-            <label>Địa chỉ</label>
-            <input type="text" class="form-control" value="@Model.CustomerAddress" readonly />
-        </div>
-
-        <div class="form-group">
-            <label>Số điện thoại</label>
-            <input type="text" class="form-control" value="@Model.CustomerPhone" readonly />
-        </div>
-
-        <div class="form-group">
-            <label>Email</label>
-            <input type="text" class="form-control" value="@Model.CustomerEmail" readonly />
-        </div>
-
+<form enctype="multipart/form-data" method="post">
+    <!-- Avatar -->
+    <div class="avatar-box">
+        <img src="@Model.AvatarUrl" class="avatar-img" />
+        <label class="change-avatar">
+            <i class="fa fa-camera"></i>
+            <input type="file" name="AvatarFile" style="display:none;" />
+        </label>
     </div>
 
-    <!-- Cột phải -->
-    <div class="account-right">
+    <!-- Form thông tin -->
+    <div class="profile-card">
 
-        <div class="info-box">
-            <div>
-                <h4>Số điện thoại</h4>
-                <p>@Model.CustomerPhone</p>
+        <div class="row">
+            <div class="col-md-6">
+                <label>Họ tên</label>
+                <input type="text" name="CustomerName" value="@Model.CustomerName" class="form-control" />
             </div>
-            <button class="btn-edit">Cập nhật</button>
+
+            <div class="col-md-6">
+                <label>Email</label>
+                <input type="email" name="CustomerEmail" value="@Model.CustomerEmail" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mt-3">
+                <label>Số điện thoại</label>
+                <input type="text" name="CustomerPhone" value="@Model.CustomerPhone" class="form-control" />
+            </div>
+
+            <div class="col-md-6 mt-3">
+                <label>Giới tính</label>
+                <select name="Gender" class="form-control">
+                    <option value="Nam" @(Model.Gender == "Nam" ? "selected" : "")>Nam</option>
+                    <option value="Nữ" @(Model.Gender == "Nữ" ? "selected" : "")>Nữ</option>
+                    <option value="Khác" @(Model.Gender == "Khác" ? "selected" : "")>Khác</option>
+                </select>
+            </div>
+
+            <div class="col-md-12 mt-3">
+                <label>Địa chỉ</label>
+                <textarea name="CustomerAddress" class="form-control">@Model.CustomerAddress</textarea>
+            </div>
         </div>
 
-        <div class="info-box">
-            <div>
-                <h4>Địa chỉ email</h4>
-                <p>@Model.CustomerEmail</p>
-            </div>
-            <button class="btn-edit">Cập nhật</button>
-        </div>
-
-        <div class="info-box">
-            <div>
-                <h4>Đổi mật khẩu</h4>
-            </div>
-            <button class="btn-edit">Thiết lập</button>
-        </div>
+        <button class="btn-save mt-3">Lưu thay đổi</button>
 
     </div>
+</form>
 
-</div>
-
+@if (TempData["msg"] != null)
+{
+    <script>alert("@TempData["msg"]");</script>
+}
